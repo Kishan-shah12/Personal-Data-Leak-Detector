@@ -15,6 +15,7 @@
 </p>
 
 [Project Goals & Mission](DESCRIPTION.md) •
+[Accessibility Guide](ACCESSIBILITY.md) •
 [Explore Capabilities](#-core-capabilities) •
 [Host Safety Guarantee](#-zero-execution-host-safety-guarantee) •
 [Quick Start](#-quick-start) •
@@ -348,6 +349,7 @@ python3 -m unittest discover tests
 ├── requirements.txt        # Production Python dependencies
 ├── LICENSE                 # Official MIT License (Copyright (c) 2026 Kishan Sah)
 ├── DESCRIPTION.md          # Project goals, problem statement, mission & GitHub metadata
+├── ACCESSIBILITY.md        # WCAG 2.1 AA conformance, keyboard navigation & audio telemetry
 ├── SECURITY.md             # Security policy, vulnerability disclosure & safety model
 ├── CODE_OF_CONDUCT.md      # Community standards, ethical principles & enforcement
 ├── CONTRIBUTING.md         # Contribution guidelines, security invariants & DCO
@@ -370,6 +372,7 @@ python3 -m unittest discover tests
 Contributions are welcome! To protect the project's zero-execution safety and intellectual property:
 * 📖 **Contributor Guidelines**: Please review [`CONTRIBUTING.md`](CONTRIBUTING.md) for workflow details, zero-execution security invariants, and coding standards.
 * 📜 **Code of Conduct**: Review [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) for our community standards, ethical expectations, and enforcement guidelines.
+* ♿ **Accessibility Statement**: Read [`ACCESSIBILITY.md`](ACCESSIBILITY.md) for WCAG 2.1 AA compliance details, keyboard navigation, and assistive technologies.
 * 🎖️ **Contributors Roll & Rights**: View [`CONTRIBUTORS.md`](CONTRIBUTORS.md) to explore the contributor directory and developer rights framework.
 * 🔒 **Security Policy & Reporting**: Read [`SECURITY.md`](SECURITY.md) for vulnerability disclosure procedures and system safety guarantees.
 * ✍️ **Developer Certificate of Origin (DCO)**: All commits must be signed off (`git commit -s`).
