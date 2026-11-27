@@ -8,6 +8,7 @@
 [![Three.js](https://img.shields.io/badge/Three.js-r128%20WebGL-black?style=for-the-badge&logo=three.js&logoColor=00f0ff)](https://threejs.org)
 [![Docker](https://img.shields.io/badge/Docker-Production%20Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://docker.com)
 [![MongoDB](https://img.shields.io/badge/MongoDB-Optional%20Sync-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://mongodb.com)
+[![CI/CD](https://img.shields.io/badge/CI%2FCD-Security%20Gatekeeper-00f0ff?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 <p align="center">
@@ -326,6 +327,10 @@ python3 -m unittest discover tests
 ## 📁 Repository Structure
 
 ```
+├── .github/
+│   ├── ISSUE_TEMPLATE/     # Structured bug report, feature request & detection templates
+│   ├── workflows/          # GitHub Actions CI & automated PR security gatekeeper
+│   └── pull_request_template.md # Mandatory PR safety verification checklist
 ├── api/
 │   └── index.py            # Vercel serverless function entrypoint
 ├── app/
@@ -334,6 +339,8 @@ python3 -m unittest discover tests
 │   ├── extractor.py        # Multi-format document text extractor (PDF, DOCX, XLSX, RTF)
 │   ├── malware_scanner.py  # Safe in-memory malware & invisible code inspection engine
 │   └── main.py             # FastAPI production application, CORS & API routes
+├── scripts/
+│   └── pr_security_checker.py # Automated pre-merge gatekeeper for harmful & junk files
 ├── templates/
 │   └── index.html          # Futuristic Three.js UI, dual telemetry workbench & Web Audio
 ├── tests/
@@ -371,6 +378,7 @@ python3 -m unittest discover tests
 
 Contributions are welcome! To protect the project's zero-execution safety and intellectual property:
 * 📖 **Contributor Guidelines**: Please review [`CONTRIBUTING.md`](CONTRIBUTING.md) for workflow details, zero-execution security invariants, and coding standards.
+* 🛡️ **Automated PR Gatekeeper**: Pull requests introducing dangerous executables (`.exe`, `.dll`, `.bat`), repository clutter (`.DS_Store`, `*.tmp`), or unmasked secrets are automatically rejected and closed via [GitHub Actions](.github/workflows/pr-security-gate.yml).
 * 📜 **Code of Conduct**: Review [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) for our community standards, ethical expectations, and enforcement guidelines.
 * ♿ **Accessibility Statement**: Read [`ACCESSIBILITY.md`](ACCESSIBILITY.md) for WCAG 2.1 AA compliance details, keyboard navigation, and assistive technologies.
 * 🎖️ **Contributors Roll & Rights**: View [`CONTRIBUTORS.md`](CONTRIBUTORS.md) to explore the contributor directory and developer rights framework.

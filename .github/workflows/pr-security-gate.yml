@@ -1,0 +1,58 @@
+name: 🛡️ PR Security & Integrity Gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  security-gatekeeper:
+    name: 🔒 Scan PR for Harmful & Junk Files
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 🐍 Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 🔍 Extract PR Changed Files
+        id: files
+        run: |
+          # Retrieve list of files changed in this PR compared to base
+          CHANGED=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          echo "PR_CHANGED_FILES<<EOF" >> $GITHUB_ENV
+          echo "$CHANGED" >> $GITHUB_ENV
+          echo "EOF" >> $GITHUB_ENV
+
+      - name: 🛡️ Run Sentinel Security Gatekeeper
+        id: gatekeeper
+        continue-on-error: true
+        run: |
+          python scripts/pr_security_checker.py
+
+      - name: 🚫 Automatically Close PR on Violation
+        if: steps.gatekeeper.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          echo "Harmful or non-useful files detected. Automatically closing PR #${PR_NUMBER}..."
+          
+          # Read rejection report
+          if [ -f pr_rejection_report.md ]; then
+            gh pr close "$PR_NUMBER" --comment "$(cat pr_rejection_report.md)"
+          else
+            gh pr close "$PR_NUMBER" --comment "🚫 **PR Automatically Closed**: Prohibited, non-useful, or potentially harmful files were detected in this submission. Please review CONTRIBUTING.md."
+          fi
+          
+          # Exit with failure to mark check as failed
+          exit 1

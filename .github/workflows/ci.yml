@@ -1,0 +1,61 @@
+name: 🚀 Continuous Integration & Test Suite
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-verify:
+    name: 🧪 Automated Test Suite & Code Hygiene
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.9', '3.10', '3.11']
+
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+
+      - name: 🐍 Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: 'pip'
+
+      - name: 📦 Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 🔍 Compile & Syntax Verification
+        run: |
+          python -m compileall app/ tests/
+
+      - name: 🧪 Execute Unit Test Suite
+        run: |
+          python -m unittest discover -s tests -v
+
+      - name: ♿ Verify HTML Accessibility & Landmarks
+        run: |
+          python -c "
+          from html.parser import HTMLParser
+          class Validator(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.mains = 0
+                  self.meta_desc = False
+              def handle_starttag(self, tag, attrs):
+                  if tag == 'main': self.mains += 1
+                  if tag == 'meta' and dict(attrs).get('name') == 'description': self.meta_desc = True
+          with open('templates/index.html', 'r', encoding='utf-8') as f:
+              v = Validator()
+              v.feed(f.read())
+          assert v.mains == 1, f'Expected 1 main landmark, got {v.mains}'
+          assert v.meta_desc, 'Missing meta description'
+          print('HTML accessibility checks passed!')
+          "

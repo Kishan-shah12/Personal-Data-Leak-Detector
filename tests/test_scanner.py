@@ -160,6 +160,28 @@ class TestSentinelCore(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(res["removed_characters_count"], 4)
         self.assertEqual(res["sanitized_text"], "cleantextreversed")
 
+    def test_pr_security_checker_rules(self):
+        from pathlib import Path
+        from scripts.pr_security_checker import inspect_file
+
+        # Test harmful extensions
+        bad_exe = inspect_file(Path("malicious.exe"))
+        self.assertTrue(any(v[0] == "Harmful Binary Extension" for v in bad_exe))
+
+        bad_bat = inspect_file(Path("script.bat"))
+        self.assertTrue(any(v[0] == "Harmful Binary Extension" for v in bad_bat))
+
+        # Test junk files
+        junk_ds = inspect_file(Path(".DS_Store"))
+        self.assertTrue(any(v[0] == "Junk/Non-Useful File" for v in junk_ds))
+
+        junk_tmp = inspect_file(Path("scratch.tmp"))
+        self.assertTrue(any(v[0] == "Junk/Temporary File" for v in junk_tmp))
+
+        # Test safe file
+        safe_code = inspect_file(Path("safe_module.py"))
+        self.assertEqual(len(safe_code), 0)
+
 
 if __name__ == "__main__":
     unittest.main()
