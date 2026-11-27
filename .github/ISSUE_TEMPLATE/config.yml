@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🚨 Report a Security Vulnerability
+    url: https://github.com/Kishan-shah12/Personal-Data-Leak-Detector/blob/main/SECURITY.md
+    about: Please report security vulnerabilities or parser bypasses privately following our SECURITY.md policy.
+  - name: 💬 Ask a Question or Connect with Architect
+    url: https://www.linkedin.com/in/kishan-sah-b97a73315/
+    about: Connect directly with creator Kishan Sah for collaborations, research inquiries, or general questions.

@@ -344,6 +344,7 @@ python3 -m unittest discover tests
 ├── requirements.txt        # Production Python dependencies
 ├── LICENSE                 # Official MIT License (Copyright (c) 2026 Kishan Sah)
 ├── SECURITY.md             # Security policy, vulnerability disclosure & safety model
+├── CODE_OF_CONDUCT.md      # Community standards, ethical principles & enforcement
 ├── CONTRIBUTING.md         # Contribution guidelines, security invariants & DCO
 ├── CONTRIBUTORS.md         # Official contributor directory and rights registry
 └── README.md               # Architecture documentation & quickstart guide
@@ -363,6 +364,7 @@ python3 -m unittest discover tests
 
 Contributions are welcome! To protect the project's zero-execution safety and intellectual property:
 * 📖 **Contributor Guidelines**: Please review [`CONTRIBUTING.md`](CONTRIBUTING.md) for workflow details, zero-execution security invariants, and coding standards.
+* 📜 **Code of Conduct**: Review [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) for our community standards, ethical expectations, and enforcement guidelines.
 * 🎖️ **Contributors Roll & Rights**: View [`CONTRIBUTORS.md`](CONTRIBUTORS.md) to explore the contributor directory and developer rights framework.
 * 🔒 **Security Policy & Reporting**: Read [`SECURITY.md`](SECURITY.md) for vulnerability disclosure procedures and system safety guarantees.
 * ✍️ **Developer Certificate of Origin (DCO)**: All commits must be signed off (`git commit -s`).
