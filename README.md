@@ -343,6 +343,7 @@ python3 -m unittest discover tests
 ├── .env.example            # Environment configuration template
 ├── requirements.txt        # Production Python dependencies
 ├── LICENSE                 # Official MIT License (Copyright (c) 2026 Kishan Sah)
+├── SECURITY.md             # Security policy, vulnerability disclosure & safety model
 ├── CONTRIBUTING.md         # Contribution guidelines, security invariants & DCO
 ├── CONTRIBUTORS.md         # Official contributor directory and rights registry
 └── README.md               # Architecture documentation & quickstart guide
@@ -363,13 +364,14 @@ python3 -m unittest discover tests
 Contributions are welcome! To protect the project's zero-execution safety and intellectual property:
 * 📖 **Contributor Guidelines**: Please review [`CONTRIBUTING.md`](CONTRIBUTING.md) for workflow details, zero-execution security invariants, and coding standards.
 * 🎖️ **Contributors Roll & Rights**: View [`CONTRIBUTORS.md`](CONTRIBUTORS.md) to explore the contributor directory and developer rights framework.
+* 🔒 **Security Policy & Reporting**: Read [`SECURITY.md`](SECURITY.md) for vulnerability disclosure procedures and system safety guarantees.
 * ✍️ **Developer Certificate of Origin (DCO)**: All commits must be signed off (`git commit -s`).
 
 ---
 
 ## 📜 Security Policy & License
 
-* **Security Policy**: All files submitted to SENTINEL CORE are processed in volatile memory. Files are never stored permanently unless MongoDB sync is explicitly configured by the administrator.
+* **Security Policy**: All files submitted to SENTINEL CORE are processed in volatile memory under a strict Zero-Execution policy. See [`SECURITY.md`](SECURITY.md) for full vulnerability reporting guidelines and host protection guarantees.
 * **License & Copyright**: Copyright (c) 2026 **Kishan Sah**. Released under the **MIT License**. See [`LICENSE`](LICENSE) for terms. All derivative works, distributions, or copies are legally required to preserve this copyright and permission notice.
 
 <div align="center">
