@@ -14,6 +14,7 @@
   <b>A real-time cybersecurity engine combining deep multi-format document data leak auditing with safe in-memory malware inspection, zero-width steganography neutralization, and an interactive ray-traced 3D holographic defense matrix.</b>
 </p>
 
+[Project Goals & Mission](DESCRIPTION.md) •
 [Explore Capabilities](#-core-capabilities) •
 [Host Safety Guarantee](#-zero-execution-host-safety-guarantee) •
 [Quick Start](#-quick-start) •
@@ -23,6 +24,9 @@
 ---
 
 </div>
+
+> [!NOTE]
+> **Project Goals & Mission**: Read [`DESCRIPTION.md`](DESCRIPTION.md) for an in-depth breakdown of the project's vision, problems solved, target audience, and copy-paste ready GitHub repository metadata.
 
 ## 🌐 Architectural Defense Matrix
 
@@ -343,6 +347,7 @@ python3 -m unittest discover tests
 ├── .env.example            # Environment configuration template
 ├── requirements.txt        # Production Python dependencies
 ├── LICENSE                 # Official MIT License (Copyright (c) 2026 Kishan Sah)
+├── DESCRIPTION.md          # Project goals, problem statement, mission & GitHub metadata
 ├── SECURITY.md             # Security policy, vulnerability disclosure & safety model
 ├── CODE_OF_CONDUCT.md      # Community standards, ethical principles & enforcement
 ├── CONTRIBUTING.md         # Contribution guidelines, security invariants & DCO
